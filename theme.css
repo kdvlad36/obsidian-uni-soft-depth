@@ -1,0 +1,383 @@
+/* ============================================================
+   Uni Soft Depth — Obsidian theme
+   Ported from the Uni Design System ("Soft Depth · dark").
+   Dark-first frosted glass over a muted aurora, soft layered shadows,
+   the macOS SF Pro stack. Light is opt-in (Obsidian appearance toggle).
+   ============================================================ */
+
+/* ---------- Theme-independent primitives ---------- */
+.theme-dark,
+.theme-light {
+  /* Font stack (native macOS) */
+  --uni-font: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+              "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --uni-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  /* Brand mark gradient (violet -> blue -> teal) */
+  --uni-brand-violet: #8E7CC7;
+  --uni-brand-blue:   #5B8FD6;
+  --uni-brand-teal:   #4FB6A0;
+  --uni-gradient-brand: linear-gradient(150deg,
+      var(--uni-brand-violet), var(--uni-brand-blue) 55%, var(--uni-brand-teal));
+
+  /* Radii + material */
+  --uni-radius-card: 20px;
+  --uni-radius-control: 11px;
+  --uni-radius-item: 10px;
+  --uni-radius-pill: 20px;
+  --uni-blur: blur(22px) saturate(1.3);
+  --uni-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --danger: #ED6A5E;
+}
+
+/* =========================================================
+   DARK (default)
+   ========================================================= */
+.theme-dark {
+  --uni-ink-rgb: 236 234 242;
+  --uni-ink-900: #F4F2FA;
+  --uni-page: #17161D;
+
+  /* Glass tiers — white at low alpha over the aurora */
+  --uni-glass-04:  rgb(255 255 255 / 0.07);
+  --uni-glass-05:  rgb(255 255 255 / 0.10);
+  --uni-glass-055: rgb(255 255 255 / 0.10);
+  --uni-glass-06:  rgb(255 255 255 / 0.12);
+  --uni-glass-07:  rgb(255 255 255 / 0.16);
+  --uni-glass-08:  rgb(255 255 255 / 0.20);
+  --uni-hairline:        rgb(255 255 255 / 0.12);
+  --uni-hairline-strong: rgb(255 255 255 / 0.16);
+  --uni-highlight:       rgb(255 255 255 / 0.16);
+
+  /* Aurora + glow blobs (dark vibe) */
+  --uni-aurora: linear-gradient(135deg,
+      #3A2F55 0%, #2A3A57 35%, #26473F 68%, #4A3A2E 100%);
+  --uni-glow-1: rgb(140 110 210 / 0.40);
+  --uni-glow-2: rgb(70 150 170 / 0.35);
+
+  /* Links / accent */
+  --uni-link:       #B7A7E6;
+  --uni-link-hover: #8FB4E8;
+  --uni-warning:    #E9C878;
+
+  /* Soft Depth shadow stacks — black in dark */
+  --uni-shadow-card:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 3px 8px rgb(0 0 0 / 0.35),
+      0 22px 44px rgb(0 0 0 / 0.45),
+      0 46px 78px rgb(0 0 0 / 0.30);
+  --uni-shadow-raised:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 2px 6px rgb(0 0 0 / 0.30);
+}
+
+/* =========================================================
+   LIGHT (opt-in)
+   ========================================================= */
+.theme-light {
+  --uni-ink-rgb: 30 30 45;
+  --uni-ink-900: #20202A;
+  --uni-page: #E8E6EE;
+
+  --uni-glass-04:  rgb(255 255 255 / 0.42);
+  --uni-glass-05:  rgb(255 255 255 / 0.50);
+  --uni-glass-055: rgb(255 255 255 / 0.55);
+  --uni-glass-06:  rgb(255 255 255 / 0.60);
+  --uni-glass-07:  rgb(255 255 255 / 0.70);
+  --uni-glass-08:  rgb(255 255 255 / 0.80);
+  --uni-hairline:        rgb(255 255 255 / 0.40);
+  --uni-hairline-strong: rgb(255 255 255 / 0.60);
+  --uni-highlight:       rgb(255 255 255 / 0.78);
+
+  --uni-aurora: linear-gradient(135deg,
+      #B6A7DD 0%, #93B8DE 35%, #A7D4C8 68%, #E9CDB4 100%);
+  --uni-glow-1: rgb(182 167 221 / 0.35);
+  --uni-glow-2: rgb(147 184 222 / 0.30);
+
+  --uni-link:       #6E5BA6;
+  --uni-link-hover: #4E86C7;
+  --uni-warning:    #A8791A;
+
+  /* Soft Depth shadow stacks — violet-tinted in light */
+  --uni-shadow-card:
+      inset 0 1px 0 rgb(255 255 255 / 0.78),
+      0 3px 8px rgb(40 30 70 / 0.12),
+      0 22px 44px rgb(40 30 70 / 0.22),
+      0 46px 78px rgb(40 30 70 / 0.16);
+  --uni-shadow-raised:
+      inset 0 1px 0 rgb(255 255 255 / 0.70),
+      0 2px 5px rgb(40 30 70 / 0.12);
+}
+
+/* =========================================================
+   Map Uni tokens onto Obsidian's core variables
+   ========================================================= */
+.theme-dark,
+.theme-light {
+  --font-text-theme: var(--uni-font);
+  --font-interface-theme: var(--uni-font);
+  --font-monospace-theme: var(--uni-mono);
+
+  /* Text ink at many alphas — one hue carries everything */
+  --text-normal:    rgb(var(--uni-ink-rgb) / 1);
+  --text-muted:     rgb(var(--uni-ink-rgb) / 0.65);
+  --text-faint:     rgb(var(--uni-ink-rgb) / 0.45);
+  --text-on-accent: var(--uni-page);
+  --text-accent:       var(--uni-link);
+  --text-accent-hover: var(--uni-link-hover);
+  --text-selection: rgb(142 124 199 / 0.30);
+  --text-highlight-bg: rgb(233 200 120 / 0.28);
+
+  /* Surfaces — translucent glass, aurora shows through */
+  --background-primary:      var(--uni-glass-04);
+  --background-primary-alt:  var(--uni-glass-05);
+  --background-secondary:    var(--uni-glass-04);
+  --background-secondary-alt: var(--uni-glass-05);
+  --background-modifier-border:        var(--uni-hairline);
+  --background-modifier-border-hover:  var(--uni-hairline-strong);
+  --background-modifier-border-focus:  var(--uni-hairline-strong);
+  --background-modifier-hover:         var(--uni-glass-05);
+  --background-modifier-active-hover:  var(--uni-glass-06);
+  --background-modifier-form-field:    var(--uni-glass-04);
+  --divider-color: var(--uni-hairline);
+
+  /* Interactive */
+  --interactive-normal:        var(--uni-glass-055);
+  --interactive-hover:         var(--uni-glass-06);
+  --interactive-accent:        var(--uni-brand-violet);
+  --interactive-accent-hover:  var(--uni-brand-blue);
+
+  /* Headings — semibold, tight tracking */
+  --h1-color: var(--uni-ink-900);
+  --h2-color: var(--uni-ink-900);
+  --h3-color: var(--uni-ink-900);
+  --h4-color: var(--uni-ink-900);
+  --h5-color: var(--uni-ink-900);
+  --h6-color: var(--uni-ink-900);
+  --heading-weight: 600;
+  --bold-weight: 600;
+  --bold-color: var(--uni-ink-900);
+
+  /* Chrome */
+  --titlebar-background:         transparent;
+  --titlebar-background-focused: transparent;
+  --titlebar-text-color: var(--text-muted);
+  --tab-outline-color: var(--uni-hairline);
+  --tab-text-color-focused-active: var(--text-normal);
+  --status-bar-background: var(--uni-glass-04);
+  --status-bar-border-color: var(--uni-hairline);
+
+  /* Radii */
+  --radius-s: 6px;
+  --radius-m: var(--uni-radius-item);
+  --radius-l: var(--uni-radius-control);
+
+  /* Navigation (file explorer) */
+  --nav-item-background-active: var(--uni-glass-055);
+  --nav-item-color-active: var(--uni-ink-900);
+  --nav-item-weight-active: 500;
+
+  /* Scrollbars */
+  --scrollbar-thumb-bg: rgb(var(--uni-ink-rgb) / 0.18);
+  --scrollbar-active-thumb-bg: rgb(var(--uni-ink-rgb) / 0.32);
+  --scrollbar-bg: transparent;
+
+  /* Code */
+  --code-background: var(--uni-glass-04);
+  --code-normal: var(--text-normal);
+
+  /* Cursor / selection */
+  --caret-color: var(--uni-link);
+}
+
+/* =========================================================
+   Aurora backdrop — muted gradient + two soft glow blobs.
+   Everything above floats on frosted glass over this.
+   ========================================================= */
+body { background: var(--uni-page); }
+
+.app-container {
+  background:
+    radial-gradient(58% 50% at 86% 6%,  var(--uni-glow-1), transparent 62%),
+    radial-gradient(55% 55% at 6% 96%,  var(--uni-glow-2), transparent 62%),
+    var(--uni-aurora),
+    var(--uni-page);
+}
+
+.workspace,
+.workspace-split,
+.workspace-tabs,
+.workspace-tab-container,
+.workspace-tab-header-container,
+.mod-root .workspace-tab-header-container {
+  background: transparent;
+}
+
+/* Frosted glass on the panes */
+.workspace-leaf-content,
+.workspace-tab-header-container-inner {
+  background: transparent;
+}
+
+/* Sidebars — glass sheets */
+.mod-left-split,
+.mod-right-split {
+  -webkit-backdrop-filter: var(--uni-blur);
+  backdrop-filter: var(--uni-blur);
+  background: var(--uni-glass-04);
+}
+
+/* =========================================================
+   Center note as a floating "Soft Depth" card
+   ========================================================= */
+.workspace-split.mod-root .workspace-leaf {
+  margin: 8px;
+  border-radius: var(--uni-radius-card);
+  border: 1px solid var(--uni-hairline-strong);
+  box-shadow: var(--uni-shadow-card);
+  overflow: hidden;
+  -webkit-backdrop-filter: var(--uni-blur);
+  backdrop-filter: var(--uni-blur);
+  background: var(--uni-glass-04);
+}
+
+.workspace-split.mod-root .workspace-leaf-content {
+  background: transparent;
+}
+
+/* Reading/editing surface stays clear so the card glass reads */
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view,
+.markdown-reading-view {
+  background: transparent;
+}
+
+/* Tab headers ride on the glass, no opaque bar */
+.workspace-tab-header {
+  background: transparent;
+}
+.workspace-tab-header.is-active {
+  background: var(--uni-glass-055);
+  border-radius: var(--uni-radius-item);
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner {
+  color: var(--uni-ink-900);
+}
+
+/* =========================================================
+   Typography detail
+   ========================================================= */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.HyperMD-header {
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+.cm-editor { line-height: 1.5; }
+
+/* Numerals tabular where it matters (metadata, counts) */
+.tree-item-flair,
+.nav-file-tag,
+.metadata-property-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+}
+
+/* =========================================================
+   Controls, pills, tags, code
+   ========================================================= */
+/* Buttons — raised glass with brand-gradient primary */
+button:not(.clickable-icon),
+.setting-item button {
+  border-radius: var(--uni-radius-control);
+  border: 1px solid var(--uni-hairline-strong);
+  box-shadow: var(--uni-shadow-raised);
+  transition: background var(--uni-dur, 150ms) var(--uni-ease);
+}
+button.mod-cta,
+.mod-cta {
+  background: var(--uni-gradient-brand) !important;
+  color: #FFFFFF;
+  border: none;
+}
+
+/* Tags — frosted pills */
+a.tag {
+  background: var(--uni-glass-06);
+  border: 1px solid var(--uni-hairline);
+  border-radius: var(--uni-radius-pill);
+  color: var(--text-normal);
+  padding: 1px 10px;
+}
+
+/* Inline code + code blocks — glass, mono */
+:not(pre) > code {
+  background: var(--uni-glass-06);
+  border: 1px solid var(--uni-hairline);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+.markdown-rendered pre,
+.cm-editor .HyperMD-codeblock {
+  background: var(--uni-glass-04);
+}
+.markdown-rendered pre {
+  border: 1px solid var(--uni-hairline);
+  border-radius: var(--uni-radius-control);
+  box-shadow: var(--uni-shadow-raised);
+}
+
+/* Blockquote — hairline lead, muted */
+.markdown-rendered blockquote {
+  border-left: 2px solid var(--uni-link);
+  color: var(--text-muted);
+}
+
+/* Horizontal rule — hairline */
+hr { border-color: var(--uni-hairline); }
+
+/* Checkboxes — Uni radius-check 6px */
+input[type="checkbox"] {
+  border-radius: 6px;
+}
+
+/* Links */
+.markdown-rendered a,
+.cm-link,
+.cm-hmd-internal-link {
+  color: var(--uni-link);
+  text-decoration-color: rgb(var(--uni-ink-rgb) / 0.25);
+}
+.markdown-rendered a:hover { color: var(--uni-link-hover); }
+
+/* =========================================================
+   Floating surfaces — modals, menus, suggestions, prompts
+   ========================================================= */
+.modal,
+.prompt,
+.suggestion-container,
+.menu,
+.tooltip {
+  border-radius: var(--uni-radius-card);
+  border: 1px solid var(--uni-hairline-strong);
+  box-shadow: var(--uni-shadow-card);
+  -webkit-backdrop-filter: var(--uni-blur);
+  backdrop-filter: var(--uni-blur);
+  background: var(--uni-glass-08);
+}
+.modal-bg,
+.prompt-bg { backdrop-filter: blur(2px); }
+
+.menu-item.is-active,
+.suggestion-item.is-selected {
+  background: var(--uni-glass-06);
+  border-radius: var(--uni-radius-item);
+}
+
+/* Active file / focused tree row — glass pill */
+.tree-item-self.is-active,
+.nav-file-title.is-active {
+  border-radius: var(--uni-radius-item);
+}
