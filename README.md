@@ -5,6 +5,10 @@ from the **Uni Design System** ("Soft Depth" direction). Content floats on a
 pane of frosted glass over a muted, glowing aurora, under soft layered shadows –
 in the spirit of a calm, precise macOS utility.
 
+![A note floating on the aurora backdrop](assets/screenshot-editor.png)
+
+![Frosted-glass settings panel](assets/screenshot-settings.png)
+
 ## Look
 
 - **Dark-first.** Near-white violet-cast ink (`#ECEAF2`) on a `#17161D` page.
